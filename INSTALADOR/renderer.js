@@ -231,6 +231,27 @@ const handleAction = async (action) => {
     return;
   }
 
+  if (action === "open-supabase-functions") {
+    const api = getInstaller();
+    if (!api?.openUrl) return;
+    await api.openUrl("https://supabase.com/dashboard/project/_/functions");
+    return;
+  }
+
+  if (action === "open-supabase-secrets") {
+    const api = getInstaller();
+    if (!api?.openUrl) return;
+    await api.openUrl("https://supabase.com/dashboard/project/_/settings/functions");
+    return;
+  }
+
+  if (action === "open-docker") {
+    const api = getInstaller();
+    if (!api?.openUrl) return;
+    await api.openUrl("https://www.docker.com/products/docker-desktop/");
+    return;
+  }
+
   if (action === "open-github-new") {
     const api = getInstaller();
     if (!api?.openUrl) return;

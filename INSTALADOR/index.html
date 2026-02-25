@@ -31,7 +31,7 @@
       <main class="panel">
         <section class="screen active" data-screen="1">
           <h1>Dependencias</h1>
-          <p>Antes de empezar, esta computadora necesita estas herramientas.</p>
+          <p>Antes de seguir, instala estas herramientas.</p>
           <div class="steps-block">
             <h2>Requeridas</h2>
             <div class="summary">
@@ -40,7 +40,7 @@
               <div><strong>Supabase CLI:</strong> <span id="dep-supabase">(sin revisar)</span></div>
               <div><strong>winget:</strong> <span id="dep-winget">(sin revisar)</span></div>
             </div>
-            <p class="helper">Si falta algo, puedes instalarlo desde aqui.</p>
+            <p class="helper">Si falta algo, instala aqui.</p>
             <div class="actions">
               <button class="btn secondary" data-action="check-deps">Revisar</button>
               <button class="btn primary" data-action="install-all">Instalar todo</button>
@@ -69,15 +69,15 @@
         </section>
 
         <section class="screen" data-screen="2">
-          <h1>Ya tienes el correo?</h1>
-          <p>Usa un correo exclusivo para este negocio. No uses el de otro cliente.</p>
+          <h1>Correo del negocio</h1>
+          <p>Usa un correo solo para este negocio.</p>
           <div class="form">
             <label>
               <span>NOMBRE DEL NEGOCIO</span>
               <input id="business-name" type="text" placeholder="Ej. La Kalaka Creativa" />
             </label>
           </div>
-          <p>Este nombre es solo para guiarte en las siguientes pantallas.</p>
+          <p>Este nombre solo sirve para esta guia.</p>
           <div class="actions">
             <button class="btn secondary" data-action="email-no">No, voy a crear</button>
             <button class="btn secondary" data-action="next">Saltar</button>
@@ -86,18 +86,18 @@
         </section>
 
         <section class="screen" data-screen="3">
-          <h1>Ya creaste Supabase?</h1>
-          <p>Debes tener un proyecto nuevo para <strong><span data-business="name">este negocio</span></strong>.</p>
-          <p>Si usas un proyecto de otro cliente, la app no va a funcionar bien.</p>
+          <h1>Supabase</h1>
+          <p>Crea un proyecto nuevo para <strong><span data-business="name">este negocio</span></strong>.</p>
+          <p>No uses un proyecto de otro cliente.</p>
           <div class="steps-block">
-            <h2>Como crear el proyecto</h2>
+            <h2>Crear proyecto</h2>
             <ol>
-              <li>Entra a supabase.com y crea una cuenta (si no tienes).</li>
+              <li>Entra a supabase.com.</li>
               <li>Haz clic en "New project".</li>
-              <li>Selecciona la organizacion.</li>
-              <li>Asigna un nombre y password de la base.</li>
-              <li>Elige la region mas cercana al cliente.</li>
-              <li>Espera a que termine de crear el proyecto.</li>
+              <li>Elige la organizacion.</li>
+              <li>Escribe un nombre y password de la base.</li>
+              <li>Elige la region mas cercana.</li>
+              <li>Espera a que termine.</li>
             </ol>
           </div>
           <div class="steps-block">
@@ -107,8 +107,8 @@
               <li>Nombre del bucket: <strong>branding</strong>.</li>
               <li>Marca el bucket como <strong>Public</strong>.</li>
             </ol>
-            <p class="helper">Si no creas el bucket, el logo no se puede subir.</p>
-            <p class="helper">Si aun falla el upload, crea estas policies en SQL Editor:</p>
+            <p class="helper">Sin este bucket, el logo no se sube.</p>
+            <p class="helper">Si aun falla, pega estas policies en SQL Editor:</p>
             <pre class="code">create policy "branding_upload_authenticated"
 on storage.objects
 for insert
@@ -130,7 +130,16 @@ with check (bucket_id = 'branding');</pre>
           </div>
           <div class="steps-block">
             <h2>Ajustes de agenda</h2>
-            <p class="helper">Si ves aviso de agenda, es normal: se crea al guardar ajustes en la agenda.</p>
+            <p class="helper">Si ves aviso, no pasa nada: se crea al guardar ajustes.</p>
+          </div>
+          <div class="steps-block">
+            <h2>Login con logo y tema</h2>
+            <p class="helper">Para ver logo y colores en login, agrega esta policy:</p>
+            <pre class="code">create policy "branding_settings_public_read"
+on public.branding_settings
+for select
+to public
+using (true);</pre>
           </div>
           <div class="actions">
             <button class="btn secondary" data-action="sb-no">No, voy a crear</button>
@@ -141,8 +150,8 @@ with check (bucket_id = 'branding');</pre>
 
         <section class="screen" data-screen="4">
           <h1>Conexion a la base</h1>
-          <p>Copia el connection string (Postgres) de Supabase y agrega la contrasena.</p>
-          <p>Si aparece el error <strong>ENOTFOUND</strong> o tu red es solo IPv4, usa el metodo <strong>Session Pooler</strong> en Supabase.</p>
+          <p>Copia el connection string (Postgres) y pon tu contrasena.</p>
+          <p>Si sale <strong>ENOTFOUND</strong>, usa <strong>Session Pooler</strong>.</p>
           <div class="form">
             <label>
               <span>CONNECTION STRING</span>
@@ -162,8 +171,8 @@ with check (bucket_id = 'branding');</pre>
         </section>
 
         <section class="screen" data-screen="5">
-          <h1>Schema (public)</h1>
-          <p>Este SQL se ejecuta manualmente en Supabase (SQL Editor). Copia y pega tal cual.</p>
+          <h1>Schema (tablas)</h1>
+          <p>Copia y pega este SQL en Supabase → SQL Editor.</p>
           <div class="form">
             <label>
               <span>SCHEMA SQL</span>
@@ -181,8 +190,8 @@ with check (bucket_id = 'branding');</pre>
         </section>
 
         <section class="screen" data-screen="6">
-          <h1>RLS y politicas</h1>
-          <p>Ejecuta este SQL en el SQL Editor para activar RLS. Copia y pega tal cual.</p>
+          <h1>RLS (seguridad)</h1>
+          <p>Copia y pega este SQL para activar acceso.</p>
           <div class="form">
             <label>
               <span>RLS SQL</span>
@@ -200,9 +209,9 @@ with check (bucket_id = 'branding');</pre>
         </section>
 
         <section class="screen" data-screen="7">
-          <h1>Ingresa las claves</h1>
-          <p>Copialas desde el panel de Supabase del negocio correcto.</p>
-          <p>Si pones claves de otro negocio, el sistema no va a entrar.</p>
+          <h1>Claves de Supabase</h1>
+          <p>Copialas del panel de Supabase.</p>
+          <p>Si son de otro negocio, no funciona.</p>
           <div class="form">
             <label>
               <span>SUPABASE URL</span>
@@ -227,16 +236,16 @@ with check (bucket_id = 'branding');</pre>
 
           <div class="steps-block">
             <h2>Crear roles y primer usuario</h2>
-            <p>Primero crea el usuario en Supabase Auth. La contrasena la eliges ahi.</p>
+            <p>Crea el usuario en Supabase Auth. La contrasena la eliges ahi.</p>
             <p class="helper">
               Nota: la contrasena no se puede crear por SQL. Debes escribirla en Supabase Auth.
             </p>
             <ol>
               <li>Supabase → Authentication → Users → Add user.</li>
               <li>Email: admin@app.local</li>
-              <li>Contrasena: elige una segura. Si quieres usar "admin", puedes hacerlo, pero cambiala despues.</li>
+              <li>Contrasena: la que quieras. Cambiala despues.</li>
               <li>Copia el UUID del usuario creado.</li>
-              <li>En SQL Editor, pega y ejecuta este SQL (reemplaza el UUID):</li>
+              <li>En SQL Editor, pega este SQL (reemplaza el UUID):</li>
             </ol>
             <pre class="code">insert into public.roles (name, permissions)
 values
@@ -288,15 +297,15 @@ set role_id = excluded.role_id,
 
         <section class="screen" data-screen="8">
           <h1>Vercel</h1>
-          <p>Vamos paso a paso. Aqui subimos el proyecto a GitHub y luego lo conectamos a Vercel.</p>
-          <p>Usa las cuentas de GitHub y Vercel del negocio correcto.</p>
+          <p>Sube el proyecto a GitHub y conectalo a Vercel.</p>
+          <p>Usa la cuenta correcta del negocio.</p>
 
           <div class="steps-block">
             <h2>0) Preparar GitHub</h2>
             <ol>
               <li>Entra a github.com e inicia sesion.</li>
-              <li>Arriba a la derecha, boton +, elige "New repository".</li>
-              <li>Escribe un nombre y crea el repositorio.</li>
+              <li>Boton + → "New repository".</li>
+              <li>Escribe un nombre y crea el repo.</li>
               <li>No marques "Add a README".</li>
             </ol>
             <div class="actions">
@@ -305,8 +314,8 @@ set role_id = excluded.role_id,
           </div>
 
           <div class="steps-block">
-            <h2>1) Subir el proyecto (automático)</h2>
-            <p>La app puede hacer el push por ti. Solo llena los datos.</p>
+            <h2>1) Subir el proyecto (automatico)</h2>
+            <p>La app hace el push por ti. Solo llena los datos.</p>
             <div class="form">
               <label>
                 <span>USUARIO DE GITHUB</span>
@@ -322,7 +331,7 @@ set role_id = excluded.role_id,
               </label>
               <p class="helper">
                 En GitHub: Note (nombre) cualquiera, Expiration (fecha) cualquiera,
-                y marca el permiso <strong>repo</strong>. Luego genera el token y copialo aqui.
+                marca <strong>repo</strong>, genera el token y copialo aqui.
               </p>
               <p class="helper">
                 Si sale error 403 (Permission denied), estas usando la cuenta equivocada o no tienes acceso al repo.
@@ -341,9 +350,9 @@ set role_id = excluded.role_id,
           <div class="steps-block">
             <h2>2) Subir el proyecto (manual)</h2>
             <ol>
-              <li>Abre PowerShell en tu computadora.</li>
+              <li>Abre PowerShell.</li>
               <li>Entra a la carpeta del proyecto.</li>
-              <li>Ejecuta estos comandos (reemplaza TU_USUARIO y TU_REPO):</li>
+              <li>Ejecuta estos comandos (cambia TU_USUARIO y TU_REPO):</li>
             </ol>
             <pre class="code">cd "C:\\Users\\PREVENCION INTERNA\\Desktop\\SYSAdministrable-admin"
 git init
@@ -352,28 +361,28 @@ git commit -m "primer commit"
 git branch -M main
 git remote add origin https://github.com/TU_USUARIO/TU_REPO.git
 git push -u origin main</pre>
-            <p>Si te da error por archivos grandes, borra node_modules del repo y vuelve a intentar.</p>
+            <p>Si da error por archivos grandes, borra node_modules y reintenta.</p>
           </div>
 
           <div class="steps-block">
             <h2>3) Conectar el repo en Vercel</h2>
             <ol>
-              <li>Entra a vercel.com y crea un nuevo proyecto.</li>
-              <li>Elige tu repositorio de GitHub y pulsa Import.</li>
+              <li>Entra a vercel.com y crea un proyecto.</li>
+              <li>Elige tu repo y pulsa Import.</li>
             </ol>
           </div>
 
           <div class="steps-block">
             <h2>4) Agregar variables de entorno</h2>
-            <p>Las variables son solo campos de texto que Vercel guarda para tu app.</p>
+            <p>Estas son las llaves que la app necesita.</p>
             <p class="helper">
-              Aunque ya las hayas puesto antes, Vercel las pide por cada proyecto nuevo.
+              Aunque ya las pusiste, Vercel las pide por proyecto.
             </p>
             <p class="helper">
               Recordatorio: estas son las que ya capturaste en el paso 6.
             </p>
             <p class="helper">
-              Si usas Import .env en Vercel, selecciona el archivo <strong>.env.local</strong> del proyecto.
+              Si usas Import .env, elige <strong>.env.local</strong>.
             </p>
             <div class="summary">
               <div><strong>NEXT_PUBLIC_SUPABASE_URL:</strong> <span id="summary-sb-url">(pendiente)</span></div>
@@ -382,15 +391,59 @@ git push -u origin main</pre>
             <ol>
               <li>Agrega: NEXT_PUBLIC_SUPABASE_URL</li>
               <li>Agrega: NEXT_PUBLIC_SUPABASE_ANON_KEY</li>
-              <li>Estas dos salen de Supabase en Project Settings → API.</li>
+              <li>Las dos salen de Supabase → Project Settings → API.</li>
             </ol>
+          </div>
+
+          <div class="steps-block">
+            <h2>Edge Functions (usuarios)</h2>
+            <p class="helper">Estas funciones permiten crear y editar usuarios.</p>
+            <ol>
+              <li>Despliega estas funciones:</li>
+            </ol>
+            <div class="summary">
+              <div><strong>create-app-user:</strong> crea usuarios nuevos desde Configuracion.</div>
+              <div><strong>update-app-user:</strong> cambia contrasenas y datos.</div>
+              <div><strong>delete-app-user:</strong> elimina usuarios.</div>
+            </div>
+            <p class="helper">Si usas CLI, necesitas Docker Desktop instalado y abierto.</p>
+            <p class="helper">Si no lo tienes, instala Docker con este boton.</p>
+            <div class="actions">
+              <button class="btn secondary" data-action="open-docker">Descargar Docker Desktop</button>
+            </div>
+            <p class="helper">Luego abre PowerShell y entra a la carpeta del proyecto:</p>
+            <pre class="code">cd "C:\\Users\\TU_USUARIO\\Desktop\\SYSAdministrable-admin"
+supabase login
+supabase link
+supabase functions deploy create-app-user
+supabase functions deploy update-app-user
+supabase functions deploy delete-app-user</pre>
+            <ol>
+              <li>Configura secrets en Supabase:</li>
+            </ol>
+            <pre class="code">SB_URL
+SB_ANON_KEY
+SB_SERVICE_ROLE_KEY</pre>
+            <p class="helper">Si no estan, no puedes cambiar contrasenas o crear usuarios.</p>
+            <p class="helper">Como agregarlos (paso a paso):</p>
+            <ol>
+              <li>En Secrets, en Name escribe <strong>SB_URL</strong>.</li>
+              <li>En Value pega el mismo valor de <strong>SUPABASE_URL</strong>.</li>
+              <li>Presiona <strong>Save</strong>.</li>
+              <li>Repite con <strong>SB_ANON_KEY</strong> usando <strong>SUPABASE_ANON_KEY</strong>.</li>
+              <li>Repite con <strong>SB_SERVICE_ROLE_KEY</strong> usando <strong>SUPABASE_SERVICE_ROLE_KEY</strong>.</li>
+            </ol>
+            <div class="actions">
+              <button class="btn secondary" data-action="open-supabase-functions">Abrir Edge Functions</button>
+              <button class="btn secondary" data-action="open-supabase-secrets">Abrir Secrets</button>
+            </div>
           </div>
 
           <div class="steps-block">
             <h2>5) Desplegar</h2>
             <ol>
-              <li>Da clic en Deploy y espera a que termine.</li>
-              <li>Abre la URL que te da Vercel.</li>
+              <li>Da clic en Deploy y espera.</li>
+              <li>Abre la URL final.</li>
             </ol>
           </div>
           <div class="actions">
